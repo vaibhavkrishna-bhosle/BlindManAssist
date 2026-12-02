@@ -1,0 +1,13 @@
+2026-11-15 20:07:05,613 INFO blind_assist.main: Session started. Log file: D:\GNDEC Projects\GNDEC26-9\BlindManAssist\report_build\sys_test\logs\session_20261115_200705.log
+2026-11-15 20:07:05,696 INFO blind_assist.tts_service: Installed SAPI voices: Microsoft David Desktop - English (United States); Microsoft Zira Desktop - English (United States)
+2026-11-15 20:07:05,696 INFO blind_assist.tts_service: Using SAPI voice: Microsoft David Desktop - English (United States)
+2026-11-15 20:07:05,696 INFO blind_assist.tts_service: Initialized native Windows SAPI voice engine
+2026-11-15 20:07:05,696 INFO blind_assist.main: Loading detection model (first start after a reboot can take a minute)...
+2026-11-15 20:07:08,858 INFO blind_assist.tts_service: Spoke (SAPI): Starting up, please wait
+2026-11-15 20:07:09,025 INFO blind_assist.detection_engine: Loaded weights D:\GNDEC Projects\GNDEC26-9\BlindManAssist\models\yolov8n.pt (80 classes)
+2026-11-15 20:07:09,025 INFO blind_assist.main: Detection model(s) loaded in 3.3s
+2026-11-15 20:07:09,189 ERROR blind_assist.camera_manager: Failed to open camera at device_index=9
+2026-11-15 20:07:09,189 ERROR blind_assist.main: Could not open camera; exiting
+2026-11-15 20:07:09,189 INFO blind_assist.main: Session summary: 0 inferences, avg 0 ms, max 0 ms, 0 announcements, 0 errors
+2026-11-15 20:07:14,128 INFO blind_assist.tts_service: Spoke (SAPI): Camera not available. Please check the camera and restart
+2026-11-15 20:07:14,195 INFO blind_assist.main: Session ended

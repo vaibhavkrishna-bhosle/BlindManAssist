@@ -1,0 +1,5 @@
+camera:
+  widht: 640
+alerts:
+  class_map:
+    person: [person]

@@ -1,0 +1,112 @@
+# Smart Blind Assistance System - runtime configuration
+# Tune these values to change behavior without touching code
+# (report functional requirement: "runtime parameter tuning for thresholds, classes, and audio behavior")
+# Relative paths are resolved against the project folder. Unknown keys are rejected
+# so typos are caught at startup.
+
+camera:
+  device_index: 0          # change if the wrong camera opens (e.g. built-in vs USB webcam)
+  width: 640
+  height: 480
+  reconnect_attempts: 5
+  reconnect_delay_sec: 1.0
+  vertical_fov_deg: 48.0   # used for distance estimates; calibrate with scripts/calibrate_fov.py
+
+model:
+  weights_path: models/yolov8n.pt
+  # custom-trained weights for classes COCO lacks (stairs, door, pothole, curb...).
+  # Train with scripts/train_custom.py, list the .pt here, then map the class names in alerts.class_map.
+  extra_weights: []
+  confidence: 0.45          # raise if too many false/noisy alerts, lower if missing real obstacles
+  iou: 0.5
+  device: cpu               # "cpu", or "0" for the first CUDA GPU
+  imgsz: 640                # inference resolution; 320 or 416 is much faster on slow CPUs
+  infer_every_n_frames: 1   # raise to 2-3 on slower hardware to reduce latency at the cost of update rate
+
+alerts:
+  # report category -> class names the loaded model(s) can detect (see README Known Limitations).
+  # Names that no loaded model knows are reported as a warning at startup.
+  class_map:
+    person: [person]
+    chair: [chair]
+    table: [dining table]
+    bicycle: [bicycle]
+    vehicle: [car, motorcycle, bus, truck, train]
+    bag: [backpack, handbag, suitcase]
+    pole: [fire hydrant, stop sign, traffic light]
+    # with custom weights in model.extra_weights, e.g.:
+    # stairs: [stairs]
+    # door: [door]
+
+  # base priority per report category - higher speaks first when multiple objects compete
+  # (near +30, medium +15, straight ahead +10, approaching +25)
+  priority_map:
+    vehicle: 100
+    bicycle: 80
+    person: 70
+    pole: 60
+    chair: 40
+    table: 40
+    bag: 30
+
+  # per-category cooldown in seconds before the same (class, direction) can announce again.
+  # A hazard that gets closer or starts approaching is announced again regardless.
+  cooldown_seconds:
+    vehicle: 3.0
+    bicycle: 3.0
+    person: 4.0
+    pole: 4.0
+    chair: 5.0
+    table: 5.0
+    bag: 5.0
+  default_cooldown: 4.0
+
+  center_band: 0.34          # fraction of frame width treated as "center" (straight ahead)
+
+  # box-area-over-frame-area thresholds (fallback when distance can't be estimated)
+  proximity_thresholds:
+    near: 0.18
+    medium: 0.06
+
+  # typical real heights (m) used for the pinhole-camera distance estimate.
+  # Keys may be a category or a specific model class (which then wins).
+  object_heights_m:
+    person: 1.7
+    chair: 0.9
+    table: 0.75
+    bicycle: 1.0
+    vehicle: 1.5
+    bus: 3.0
+    truck: 3.0
+    train: 3.8
+    motorcycle: 1.3
+    bag: 0.5
+  distance_thresholds_m:
+    near: 1.5
+    medium: 3.5
+
+  max_announcements: 2       # how many objects one announcement may mention
+  approach_ratio: 1.3        # box growing by 30% within ~1 s = "approaching"
+  track_ttl_sec: 1.5
+
+tts:
+  engine: auto               # "auto" (SAPI on Windows, else pyttsx3), "sapi", or "pyttsx3"
+  rate: 175
+  volume: 1.0
+  language: en               # "en", "hi" (Hindi) or "pa" (Punjabi) - needs a matching Windows voice
+  voice: ""                  # part of a voice name to force a specific voice, e.g. "Zira" or "Kalpana"
+  urgent_rate_boost: 30      # speak near/approaching warnings faster
+  earcons: true              # short beep before urgent warnings
+  speak_distance: true       # include "2 meters" in announcements
+
+logging:
+  log_dir: logs
+  level: INFO
+  console: true
+  max_session_logs: 20       # older session logs are deleted
+  metrics_interval_sec: 30   # how often latency/fps stats are written to the log
+
+interaction:
+  mode: button             # "button" (on-demand recognize and speak on click/space) or "continuous" (auto-scan loop)
+  feedback_on_empty: true  # announce "No obstacles detected" when button is pressed and nothing is found
+  console_keys: true       # also accept keys typed in the terminal (required for --no-preview)

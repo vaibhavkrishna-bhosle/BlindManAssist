@@ -1,0 +1,313 @@
+{
+ "model_load_s": 1.92,
+ "model_classes": 80,
+ "warmup_s": 0.15,
+ "unknown_class_names": [],
+ "weights_bytes": 6549796,
+ "images": {
+  "bus.jpg": {
+   "shape": [
+    1080,
+    810,
+    3
+   ],
+   "detections": [
+    {
+     "class": "bus",
+     "conf": 0.87,
+     "box": [
+      23,
+      231,
+      805,
+      757
+     ]
+    },
+    {
+     "class": "person",
+     "conf": 0.87,
+     "box": [
+      49,
+      399,
+      245,
+      903
+     ]
+    },
+    {
+     "class": "person",
+     "conf": 0.85,
+     "box": [
+      669,
+      392,
+      810,
+      877
+     ]
+    },
+    {
+     "class": "person",
+     "conf": 0.83,
+     "box": [
+      222,
+      406,
+      345,
+      858
+     ]
+    }
+   ],
+   "relevant": 4,
+   "alerts": [
+    {
+     "category": "vehicle",
+     "direction": "center",
+     "proximity": "far",
+     "distance_m": 6.92,
+     "priority": 110,
+     "conf": 0.87,
+     "box_area_norm": 0.47,
+     "touches_edge": false
+    },
+    {
+     "category": "person",
+     "direction": "center",
+     "proximity": "far",
+     "distance_m": 4.56,
+     "priority": 80,
+     "conf": 0.83,
+     "box_area_norm": 0.064,
+     "touches_edge": false
+    },
+    {
+     "category": "person",
+     "direction": "left",
+     "proximity": "far",
+     "distance_m": 4.09,
+     "priority": 70,
+     "conf": 0.87,
+     "box_area_norm": 0.113,
+     "touches_edge": false
+    },
+    {
+     "category": "person",
+     "direction": "right",
+     "proximity": "far",
+     "distance_m": 4.25,
+     "priority": 70,
+     "conf": 0.85,
+     "box_area_norm": 0.078,
+     "touches_edge": false
+    }
+   ],
+   "announcement_en": "vehicle ahead, 7 meters. person ahead, 5 meters",
+   "announcement_hi": "वाहन सामने, 7 मीटर. व्यक्ति सामने, 5 मीटर",
+   "announcement_pa": "ਵਾਹਨ ਸਾਹਮਣੇ, 7 ਮੀਟਰ. ਵਿਅਕਤੀ ਸਾਹਮਣੇ, 5 ਮੀਟਰ",
+   "scene_summary_en": "vehicle ahead, person ahead, person on the left, person on the right"
+  },
+  "zidane.jpg": {
+   "shape": [
+    720,
+    1280,
+    3
+   ],
+   "detections": [
+    {
+     "class": "person",
+     "conf": 0.84,
+     "box": [
+      115,
+      197,
+      1114,
+      712
+     ]
+    },
+    {
+     "class": "person",
+     "conf": 0.82,
+     "box": [
+      748,
+      42,
+      1143,
+      713
+     ]
+    }
+   ],
+   "relevant": 2,
+   "alerts": [
+    {
+     "category": "person",
+     "direction": "center",
+     "proximity": "medium",
+     "distance_m": 2.67,
+     "priority": 95,
+     "conf": 0.84,
+     "box_area_norm": 0.558,
+     "touches_edge": false
+    },
+    {
+     "category": "person",
+     "direction": "right",
+     "proximity": "medium",
+     "distance_m": 2.05,
+     "priority": 85,
+     "conf": 0.82,
+     "box_area_norm": 0.288,
+     "touches_edge": false
+    }
+   ],
+   "announcement_en": "person ahead, 2.5 meters. person on the right, 2 meters",
+   "announcement_hi": "व्यक्ति सामने, 2.5 मीटर. व्यक्ति दाईं ओर, 2 मीटर",
+   "announcement_pa": "ਵਿਅਕਤੀ ਸਾਹਮਣੇ, 2.5 ਮੀਟਰ. ਵਿਅਕਤੀ ਸੱਜੇ ਪਾਸੇ, 2 ਮੀਟਰ",
+   "scene_summary_en": "person ahead, person on the right"
+  }
+ },
+ "latency": {
+  "640": {
+   "bus.jpg": {
+    "median_ms": 45.6,
+    "p95_ms": 49.9,
+    "max_ms": 53.2,
+    "min_ms": 42.2,
+    "runs": 30
+   },
+   "zidane.jpg": {
+    "median_ms": 39.3,
+    "p95_ms": 43.6,
+    "max_ms": 44.2,
+    "min_ms": 35.5,
+    "runs": 30
+   }
+  },
+  "416": {
+   "bus.jpg": {
+    "median_ms": 27.0,
+    "p95_ms": 30.3,
+    "max_ms": 37.8,
+    "min_ms": 24.0,
+    "runs": 30
+   },
+   "zidane.jpg": {
+    "median_ms": 25.2,
+    "p95_ms": 26.4,
+    "max_ms": 42.7,
+    "min_ms": 21.0,
+    "runs": 30
+   }
+  },
+  "320": {
+   "bus.jpg": {
+    "median_ms": 20.0,
+    "p95_ms": 22.2,
+    "max_ms": 30.4,
+    "min_ms": 17.2,
+    "runs": 30
+   },
+   "zidane.jpg": {
+    "median_ms": 19.0,
+    "p95_ms": 21.0,
+    "max_ms": 26.2,
+    "min_ms": 15.5,
+    "runs": 30
+   }
+  }
+ },
+ "dets_by_imgsz": {
+  "640:bus.jpg": [
+   "bus 0.87",
+   "person 0.87",
+   "person 0.85",
+   "person 0.83"
+  ],
+  "640:zidane.jpg": [
+   "person 0.84",
+   "person 0.82"
+  ],
+  "416:bus.jpg": [
+   "bus 0.89",
+   "person 0.87",
+   "person 0.81",
+   "person 0.50"
+  ],
+  "416:zidane.jpg": [
+   "person 0.91",
+   "person 0.71"
+  ],
+  "320:bus.jpg": [
+   "person 0.85",
+   "bus 0.82",
+   "person 0.75",
+   "person 0.64"
+  ],
+  "320:zidane.jpg": [
+   "person 0.81",
+   "person 0.79"
+  ]
+ },
+ "alert_manager_us_per_call": 26.3,
+ "approach_sequence": [
+  {
+   "t": 0.0,
+   "zoom": 1.0,
+   "spoken": "vehicle ahead, 7 meters. person ahead, 5 meters",
+   "bus": [
+    {
+     "area": 0.47,
+     "conf": 0.87
+    }
+   ]
+  },
+  {
+   "t": 0.2,
+   "zoom": 1.1,
+   "spoken": "person on the left, 4 meters. person on the right, 6 meters",
+   "bus": [
+    {
+     "area": 0.542,
+     "conf": 0.91
+    }
+   ]
+  },
+  {
+   "t": 0.4,
+   "zoom": 1.2,
+   "spoken": "person on the left, 4 meters, approaching",
+   "bus": [
+    {
+     "area": 0.561,
+     "conf": 0.86
+    }
+   ]
+  },
+  {
+   "t": 0.6,
+   "zoom": 1.3,
+   "spoken": "person on the left, 3 meters, approaching",
+   "bus": [
+    {
+     "area": 0.608,
+     "conf": 0.91
+    }
+   ]
+  },
+  {
+   "t": 0.8,
+   "zoom": 1.45,
+   "spoken": "vehicle ahead, 5 meters, approaching",
+   "bus": [
+    {
+     "area": 0.702,
+     "conf": 0.83
+    }
+   ]
+  },
+  {
+   "t": 1.0,
+   "zoom": 1.6,
+   "spoken": "(nothing - cooldown)",
+   "bus": [
+    {
+     "area": 0.757,
+     "conf": 0.85
+    }
+   ]
+  }
+ ],
+ "benchmark_video": "bus_zoom.mp4"
+}

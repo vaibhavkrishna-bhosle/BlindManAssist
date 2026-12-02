@@ -1,0 +1,23 @@
+2026-11-15 20:08:04,967 INFO blind_assist.main: Harness run (button mode) on bus_zoom.mp4. Log file: D:\GNDEC Projects\GNDEC26-9\BlindManAssist\report_build\sys_test\logs\session_20261115_200804.log
+2026-11-15 20:08:05,001 INFO blind_assist.tts_service: Installed SAPI voices: Microsoft David Desktop - English (United States); Microsoft Zira Desktop - English (United States)
+2026-11-15 20:08:05,001 INFO blind_assist.tts_service: Using SAPI voice: Microsoft David Desktop - English (United States)
+2026-11-15 20:08:05,001 INFO blind_assist.tts_service: Initialized native Windows SAPI voice engine
+2026-11-15 20:08:05,001 INFO blind_assist.main: Loading detection model (first start after a reboot can take a minute)...
+2026-11-15 20:08:07,952 INFO blind_assist.tts_service: Spoke (SAPI): Starting up, please wait
+2026-11-15 20:08:10,370 INFO blind_assist.detection_engine: Loaded weights D:\GNDEC Projects\GNDEC26-9\BlindManAssist\models\yolov8n.pt (80 classes)
+2026-11-15 20:08:10,370 INFO blind_assist.main: Detection model(s) loaded in 5.4s
+2026-11-15 20:08:10,576 INFO blind_assist.detection_engine: Model warm-up complete
+2026-11-15 20:08:10,576 WARNING blind_assist.main: No preview window and no console input: only continuous mode can work
+2026-11-15 20:08:10,576 INFO blind_assist.main: Ready in BUTTON mode.
+2026-11-15 20:08:11,716 INFO blind_assist.alert_manager: Selected alert (cooldown bypassed): vehicle center (far, dist=6.6m, approaching=False, priority=110.0, conf=0.88)
+2026-11-15 20:08:11,716 INFO blind_assist.alert_manager: Selected alert (cooldown bypassed): person center (far, dist=4.3m, approaching=False, priority=80.0, conf=0.82)
+2026-11-15 20:08:11,796 INFO blind_assist.tts_service: Spoke (SAPI): Ready. Press space to scan
+2026-11-15 20:08:11,984 INFO blind_assist.alert_manager: Selected alert (cooldown bypassed): vehicle center (far, dist=6.5m, approaching=False, priority=110.0, conf=0.90)
+2026-11-15 20:08:11,984 INFO blind_assist.alert_manager: Selected alert (cooldown bypassed): person center (far, dist=4.3m, approaching=False, priority=80.0, conf=0.83)
+2026-11-15 20:08:12,111 INFO blind_assist.tts_service: Spoke (SAPI): vehicle ahead, 7 meters. person ahead, 4 meters
+2026-11-15 20:08:14,612 INFO blind_assist.tts_service: Spoke (SAPI): vehicle ahead, 6 meters. person ahead, 4 meters
+2026-11-15 20:08:15,586 INFO blind_assist.tts_service: Spoke (SAPI): vehicle ahead, 2 people on the left, person on the right
+2026-11-15 20:08:15,802 INFO blind_assist.main: Metrics: 3 inferences in last window, median 67 ms, p95 76 ms, loop 9.4 fps
+2026-11-15 20:08:18,134 INFO blind_assist.main: Quit requested by user
+2026-11-15 20:08:18,150 INFO blind_assist.main: Session summary: 3 inferences, avg 68 ms, max 76 ms, 2 announcements, 0 errors
+2026-11-15 20:08:23,155 INFO blind_assist.main: Session ended
